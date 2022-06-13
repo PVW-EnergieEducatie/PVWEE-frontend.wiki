@@ -1,6 +1,17 @@
-# Deployment
-de app kan makkelijk deployed worden via Docker compose
+## Docker Desktop/Engine
+Via Docker kun je makkelijk de applicatie deployen,<br> zorg daarom dat je op je machine [Docker Desktop (Windows)](https://www.docker.com/get-started/) of [Docker Engine (Linux)](https://docs.docker.com/engine/install/debian/#install-docker-engine) hebt staat.
 
+De docker compose zal gebruik maken van de volgende images:
+* PVWEE-frontend [[GH](https://github.com/PVW-EnergieEducatie/PVWEE-frontend)|[PKG](https://github.com/PVW-EnergieEducatie/PVWEE-frontend/pkgs/container/pvwee-frontend)]
+* PVWEE-carousel [[GH](https://github.com/PVW-EnergieEducatie/PVWEE-Carousel)|[PKG](https://github.com/PVW-EnergieEducatie/PVWEE-Carousel/pkgs/container/pvwee-carousel)]
+* PVWEE-API [[GH](https://github.com/PVW-EnergieEducatie/PVWEE-backend)|[PKG](https://github.com/PVW-EnergieEducatie/PVWEE-backend/pkgs/container/pvwee-api)]
+* mosquitto
+
+
+## Docker compose
+de app kan makkelijk deployed worden via Docker compose<br>
+Maak een map aan, Bv. `PVWEE`<br>
+Voeg de onderstaande file toe<br>
 `docker-compose.yml`
 ```yml
 version: '3.1'
@@ -46,9 +57,9 @@ services:
     volumes:
      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
 ```
-
-zorg ook dat je in dezelfde folder als je `docker-compose.yml` de volgende file hebt staan
-
+**Vergeet niet om de enviroment variables aan te passen!**
+### MQTT config
+zorg ook dat je in dezelfde folder als je `docker-compose.yml` de volgende file hebt staan<br>
 `mosquitto.conf`
 ```conf
 listener 8885
