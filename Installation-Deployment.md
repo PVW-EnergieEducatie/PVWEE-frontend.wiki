@@ -72,6 +72,7 @@ protocol websockets
 Daarna kun je alles opstarten met de volgende command<br>
 (zorg dat je CMD in de folder van de docker-compose)
 ```cmd
+$ docker compose pull
 $ docker compose up -d
 ```
 
