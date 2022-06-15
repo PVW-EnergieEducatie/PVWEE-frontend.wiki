@@ -16,10 +16,10 @@ Voeg de onderstaande file toe<br>
 ```yml
 version: '3.1'
 services:
-  app:
+  pwa:
     depends_on:
       - api
-    container_name: frontend_app
+    container_name: frontend_pwa
     image: ghcr.io/pvw-energieeducatie/pvwee-frontend:latest
     ports:
       - 8090:8081
@@ -77,7 +77,7 @@ $ docker compose up -d
 ```
 
 Ports:<br>
- `8089` => frontend (app)<br>
+ `8089` => frontend (pwa)<br>
  `8090` => frontend (carousel)<br>
  `5000` => API<br>
  `8885` => MQTT<br> 
